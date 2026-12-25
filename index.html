@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Floaty Rater Evaluation Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column under a sticky two-part nav. Part 1 (Introduction) and Part 2 (Rating Guide) each open with their own full-width band.
+   Palette: warm neutrals plus seven pastel families (mint, lavender, peach, rose, sage, lilac, sand), applied per section with .t-* tone classes.
+   Yellow (--hl, .note) and red (--crit, .note.crit, mark.crit) are reserved for important pointers. */
+:root {
+  --bg: #FBF8F4;
+  --surface: #FFFFFF;
+  --line: #E7E0E4;
+  --ink: #2A2530;
+  --muted: #6A6273;
+  --on-accent: #FFFFFF;
+  --nav-bg: #FFFFFF;
+  --chip-bg: rgba(255,255,255,0.7);
+  --hero-grad: linear-gradient(120deg, #EEE8FA 0%, #FCE6EC 36%, #FDEBDD 66%, #E2F5EC 100%);
+
+  --mint: #E2F5EC;  --mint-2: #C3EAD6;  --mint-ink: #1D6A4C;
+  --lav: #EEE8FA;   --lav-2: #DCD0F5;   --lav-ink: #5A3E9E;
+  --peach: #FDEBDD; --peach-2: #F9D3B6; --peach-ink: #8F4519;
+  --rose: #FCE6EC;  --rose-2: #F6C9D5;  --rose-ink: #9B2F4F;
+  --sage: #EBF3DE;  --sage-2: #D3E5B8;  --sage-ink: #4A681D;
+  --lilac: #F7E6F5; --lilac-2: #EDCBEA; --lilac-ink: #864080;
+  --sand: #F7EEDD;  --sand-2: #EEDCB8;  --sand-ink: #77571A;
+
+  /* Default tone (lavender); sections override these four with a .t-* class */
+  --tint: var(--lav); --tint-2: var(--lav-2); --accent: var(--lav-ink); --accent-strong: var(--lav-ink);
+
+  /* Important pointers: yellow = important, red = critical / must-follow */
+  --hl: #FFE14D; --hl-ink: #2A2530;
+  --note-bg: #FFF8D1; --note-line: #EBC31B; --note-ink: #2A2508;
+  --crit: #D7372F; --crit-on: #FFFFFF; --crit-bg: #FDECEB; --crit-line: #F0A19C;
+  --crit-hl: #FFD3CF; --crit-hl-ink: #7E130E;
+
+  /* Score chips: pastel mint (good) through sand and peach to rose (failed) */
+  --s5: #8ED6B3; --s5-ink: #123D2A;
+  --s4: #C8EDD9; --s4-ink: #123D2A;
+  --s3: #F4E3BE; --s3-ink: #4F3A0A;
+  --s2: #FBD3B8; --s2-ink: #5E2A0C;
+  --s1: #F7C3CC; --s1-ink: #6B1426;
+  --prod-a: #6CC79C;
+  --prod-b: #B49BE8;
+  --prod-ink: #1E1A24;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #18161C; --surface: #221F27; --line: #3A3541; --ink: #EEEAF2; --muted: #ABA3B5;
+    --on-accent: #18161C; --nav-bg: #1E1B23; --chip-bg: rgba(255,255,255,0.06);
+    --hero-grad: linear-gradient(120deg, #2A2538 0%, #35232A 36%, #352820 66%, #1D3129 100%);
+    --mint: #1D3129;  --mint-2: #28493B;  --mint-ink: #9FE0C1;
+    --lav: #2A2538;   --lav-2: #3B3253;   --lav-ink: #CDBDF6;
+    --peach: #352820; --peach-2: #4E3727; --peach-ink: #F5C3A0;
+    --rose: #35232A;  --rose-2: #4E2F3B;  --rose-ink: #F3B2C4;
+    --sage: #262E1E;  --sage-2: #37452A;  --sage-ink: #C6DFA4;
+    --lilac: #33233A; --lilac-2: #493053; --lilac-ink: #E9BFE6;
+    --sand: #312A1F;  --sand-2: #473C2A;  --sand-ink: #E9D0A2;
+    --hl: #F5D63F; --hl-ink: #18161C; --note-bg: #302A12; --note-line: #C9A92A; --note-ink: #F6EDC6;
+    --crit: #EF5A51; --crit-on: #18161C; --crit-bg: #361C1C; --crit-line: #8E3A35;
+    --crit-hl: #F58A82; --crit-hl-ink: #18161C;
+    --s5: #7CCBA5; --s5-ink: #0F2B1E; --s4: #B7E2CA; --s4-ink: #0F2B1E; --s3: #EBD8AE; --s3-ink: #3A2A06;
+    --s2: #F0BE9C; --s2-ink: #3E1B06; --s1: #EEAFBA; --s1-ink: #4A0E1B;
+    --prod-a: #7CCBA5; --prod-b: #B9A3EC; --prod-ink: #18161C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #18161C; --surface: #221F27; --line: #3A3541; --ink: #EEEAF2; --muted: #ABA3B5;
+  --on-accent: #18161C; --nav-bg: #1E1B23; --chip-bg: rgba(255,255,255,0.06);
+  --hero-grad: linear-gradient(120deg, #2A2538 0%, #35232A 36%, #352820 66%, #1D3129 100%);
+  --mint: #1D3129;  --mint-2: #28493B;  --mint-ink: #9FE0C1;
+  --lav: #2A2538;   --lav-2: #3B3253;   --lav-ink: #CDBDF6;
+  --peach: #352820; --peach-2: #4E3727; --peach-ink: #F5C3A0;
+  --rose: #35232A;  --rose-2: #4E2F3B;  --rose-ink: #F3B2C4;
+  --sage: #262E1E;  --sage-2: #37452A;  --sage-ink: #C6DFA4;
+  --lilac: #33233A; --lilac-2: #493053; --lilac-ink: #E9BFE6;
+  --sand: #312A1F;  --sand-2: #473C2A;  --sand-ink: #E9D0A2;
+  --hl: #F5D63F; --hl-ink: #18161C; --note-bg: #302A12; --note-line: #C9A92A; --note-ink: #F6EDC6;
+  --crit: #EF5A51; --crit-on: #18161C; --crit-bg: #361C1C; --crit-line: #8E3A35;
+  --crit-hl: #F58A82; --crit-hl-ink: #18161C;
+  --s5: #7CCBA5; --s5-ink: #0F2B1E; --s4: #B7E2CA; --s4-ink: #0F2B1E; --s3: #EBD8AE; --s3-ink: #3A2A06;
+  --s2: #F0BE9C; --s2-ink: #3E1B06; --s1: #EEAFBA; --s1-ink: #4A0E1B;
+  --prod-a: #7CCBA5; --prod-b: #B9A3EC; --prod-ink: #18161C;
+  color-scheme: dark;
+}
+
+/* Section tones */
+.t-mint  { --tint: var(--mint);  --tint-2: var(--mint-2);  --accent: var(--mint-ink);  --accent-strong: var(--mint-ink); }
+.t-lav   { --tint: var(--lav);   --tint-2: var(--lav-2);   --accent: var(--lav-ink);   --accent-strong: var(--lav-ink); }
+.t-peach { --tint: var(--peach); --tint-2: var(--peach-2); --accent: var(--peach-ink); --accent-strong: var(--peach-ink); }
+.t-rose  { --tint: var(--rose);  --tint-2: var(--rose-2);  --accent: var(--rose-ink);  --accent-strong: var(--rose-ink); }
+.t-sage  { --tint: var(--sage);  --tint-2: var(--sage-2);  --accent: var(--sage-ink);  --accent-strong: var(--sage-ink); }
+.t-lilac { --tint: var(--lilac); --tint-2: var(--lilac-2); --accent: var(--lilac-ink); --accent-strong: var(--lilac-ink); }
+.t-sand  { --tint: var(--sand);  --tint-2: var(--sand-2);  --accent: var(--sand-ink);  --accent-strong: var(--sand-ink); }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--nav-bg);
+}
+h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.2; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--hl); outline-offset: 2px; border-radius: 6px; }
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.prose { max-width: 70ch; display: grid; gap: 0.85rem; }
+p.prose { display: block; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.mono { font-family: var(--font-mono); }
+
+/* Highlights */
+mark {
+  background: var(--hl); color: var(--hl-ink);
+  padding: 0.05em 0.3em; border-radius: 4px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  font-weight: 600;
+}
+mark.crit { background: var(--crit-hl); color: var(--crit-hl-ink); }
+.note {
+  background: var(--note-bg); color: var(--note-ink);
+  border: 1px solid var(--note-line); border-left: 5px solid var(--note-line); border-radius: var(--radius);
+  padding: 1rem 1.15rem; display: grid; gap: 0.6rem; max-width: 78ch;
+}
+.note .note-label {
+  justify-self: start; background: var(--hl); color: var(--hl-ink);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.2rem 0.55rem; border-radius: 999px;
+}
+.note.crit { background: var(--crit-bg); color: var(--ink); border-color: var(--crit-line); border-left-color: var(--crit); }
+.note.crit .note-label { background: var(--crit); color: var(--crit-on); }
+.note a { color: inherit; font-weight: 600; }
+.note ul { padding-left: 1.2rem; display: grid; gap: 0.25rem; }
+.tag {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  padding: 0.1rem 0.45rem; border-radius: 5px; vertical-align: 0.1em; white-space: nowrap;
+}
+.tag-blocker { background: var(--crit); color: var(--crit-on); }
+.tag-rework { background: var(--tint-2); color: var(--accent-strong); }
+.turn {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+  padding: 0.05rem 0.45rem; border-radius: 5px; white-space: nowrap;
+  background: var(--tint); color: var(--accent-strong); border: 1px solid var(--line);
+}
+
+/* Hero */
+.hero {
+  background: var(--hero-grad); color: var(--ink); border-bottom: 1px solid var(--line);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+  padding-bottom: 2.5rem;
+}
+.hero .wrap { display: grid; gap: 1rem; }
+.hero .eyebrow { color: var(--lav-ink); }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 2.85rem); font-weight: 700; }
+.hero .sub { color: var(--muted); font-size: 1.125rem; max-width: 60ch; }
+.prod-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.prod-chip {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem; font-size: 0.9rem; font-weight: 500;
+}
+.letter {
+  display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+}
+.letter-a { background: var(--prod-a); color: var(--prod-ink); }
+.letter-b { background: var(--prod-b); color: var(--prod-ink); }
+
+/* Sticky nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--nav-bg); border-bottom: 1px solid var(--line);
+}
+.nav .wrap {
+  display: flex; align-items: center; gap: 0.35rem;
+  overflow-x: auto; padding-block: 0.55rem; scrollbar-width: none;
+}
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a {
+  white-space: nowrap; text-decoration: none; color: var(--muted);
+  font-size: 0.875rem; font-weight: 500; padding: 0.4rem 0.8rem; border-radius: 999px;
+}
+.nav a.primary { color: var(--ink); font-weight: 600; }
+.nav a:hover { background: var(--tint); }
+.nav a[aria-current="true"] { background: var(--lav-2); color: var(--lav-ink); }
+.nav .sep { width: 1px; height: 1.3rem; background: var(--line); flex: none; margin-inline: 0.25rem; }
+
+section[id], article[id], div[id] { scroll-margin-top: 72px; }
+
+/* Part bands */
+.part-band { padding-block: 2.75rem 2.25rem; }
+.part-band .wrap { display: grid; gap: 0.6rem; }
+.part-band { background: var(--tint); border-block: 1px solid var(--tint-2); }
+.part-band .eyebrow { color: var(--accent); }
+.part-band h2 { font-size: clamp(1.7rem, 4vw, 2.25rem); }
+.part-band p { max-width: 64ch; }
+.part-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.part-pills a {
+  text-decoration: none; font-size: 0.875rem; font-weight: 600;
+  padding: 0.4rem 0.85rem; border-radius: 999px;
+  background: var(--chip-bg); color: var(--ink); border: 1px solid var(--tint-2);
+}
+.part-pills a:hover { background: var(--surface); border-color: var(--accent); }
+
+/* Content blocks */
+.content { padding-block: 2.5rem 3rem; display: grid; gap: 3rem; }
+.block { display: grid; gap: 1.1rem; min-width: 0; }
+.block-head { display: flex; align-items: baseline; gap: 0.75rem; }
+.sec-num {
+  font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem; color: var(--accent);
+  border: 1px solid var(--tint-2); background: var(--tint); border-radius: 6px; padding: 0.05rem 0.45rem;
+  white-space: nowrap; flex: none;
+}
+.block h3 { font-size: 1.45rem; font-weight: 600; }
+.block + .block { border-top: 1px solid var(--line); padding-top: 2.5rem; }
+.content, .block, .category, .rule, .note, .question, .side, .dims, .prose, .examples-grid { grid-template-columns: minmax(0, 1fr); }
+
+.checks { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.55rem 1.5rem; max-width: 900px; }
+.checks li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.5rem; align-items: start; }
+.checks li::before {
+  content: ""; background: var(--accent); border-radius: 2px;
+  width: 0.55rem; height: 0.55rem; margin: 0.55rem 0 0 0.3rem; transform: rotate(45deg);
+}
+
+.question {
+  background: var(--tint); border: 1px solid var(--tint-2); border-radius: var(--radius);
+  padding: 1.25rem 1.35rem; display: grid; gap: 0.7rem; max-width: 78ch;
+}
+.question .note-label { justify-self: start; background: var(--hl); color: var(--hl-ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 999px; }
+.question p { font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.4rem); font-weight: 500; line-height: 1.45; }
+.question mark { font-weight: 500; }
+
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.product {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.15rem 1.25rem; display: grid; gap: 0.55rem; align-content: start;
+}
+.product-top { display: flex; align-items: center; gap: 0.7rem; }
+.product-art { background: var(--tint); border-radius: 9px; overflow: hidden; margin-bottom: 0.35rem; }
+.product-art svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.product-art .halo { fill: var(--tint-2); opacity: 0.7; }
+.product-art .body { fill: var(--surface); stroke: var(--accent-strong); stroke-width: 2; }
+.product-art .body-b { stroke: var(--prod-b); }
+.product-art .ink { fill: var(--accent-strong); }
+.product-art .soft { fill: var(--tint-2); }
+.product-art .softer { fill: var(--tint); }
+.product-art .dash { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.product-art .link { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; opacity: 0.55; }
+.product-art .panel { fill: var(--accent-strong); }
+.product-art .panel-line { fill: var(--on-accent); opacity: 0.85; }
+.product-art .bubble { fill: var(--accent); }
+.product-art .ring { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.product-art .dot { fill: var(--on-accent); }
+.product-art .tile { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.product-art .glyph { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.product-art .glyph-b { stroke: var(--prod-b); }
+.product-art .glow { fill: none; stroke: var(--prod-b); stroke-width: 4; opacity: 0.3; }
+.product-art .line-b { fill: var(--prod-b); opacity: 0.55; }
+.product-art .wave { fill: var(--prod-b); }
+.product-art .bubble-b { fill: var(--prod-b); }
+.product-art .plus { fill: none; stroke: #FFFFFF; stroke-width: 1.8; stroke-linecap: round; }
+.cat-badge .vs { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.list-label { font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.product-top .letter { width: 2.25rem; height: 2.25rem; font-size: 1.1rem; }
+.product h4 { font-size: 1.15rem; font-weight: 600; }
+.product .kicker { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+.product .model { font-weight: 600; color: var(--accent-strong); font-size: 0.95rem; }
+
+.deflist { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.deflist .row { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; padding: 0.75rem 1.1rem; border-top: 1px solid var(--line); }
+.deflist .row:first-child { border-top: 0; }
+.deflist .row.head { background: var(--tint); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-block: 0.55rem; }
+.deflist .term { font-weight: 600; }
+.deflist .row.key { background: var(--crit-bg); box-shadow: inset 4px 0 0 var(--crit); }
+
+.turns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.turns li { list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.35rem; align-content: start; font-size: 0.95rem; }
+.note .turns li { color: var(--ink); }
+
+/* Rating guide */
+.sequence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; list-style: none; }
+.sequence li { background: var(--tint); border: 1px solid var(--tint-2); border-radius: var(--radius); padding: 1rem 1.1rem; display: grid; gap: 0.45rem; align-content: start; }
+.step-n { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; color: var(--accent); line-height: 1; }
+.sequence h4 { font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+.sequence p { font-size: 0.95rem; color: var(--muted); }
+
+.category { display: grid; gap: 2rem; }
+.cat-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem 1.5rem;
+  border-bottom: 4px solid var(--tint-2); padding-bottom: 1rem;
+}
+.cat-head .eyebrow { color: var(--accent); }
+.cat-head h3 { font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 700; }
+.cat-head .step { color: var(--muted); font-weight: 500; margin-top: 0.3rem; }
+.cat-badge { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.score {
+  display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 7px;
+  font-family: var(--font-mono); font-weight: 600; font-size: 0.95rem; flex: none;
+}
+.score.sm { width: 1.55rem; height: 1.55rem; font-size: 0.8rem; border-radius: 6px; }
+.s5 { background: var(--s5); color: var(--s5-ink); }
+.s4 { background: var(--s4); color: var(--s4-ink); }
+.s3 { background: var(--s3); color: var(--s3-ink); }
+.s2 { background: var(--s2); color: var(--s2-ink); }
+.s1, .s0 { background: var(--s1); color: var(--s1-ink); border: 1px solid var(--line); }
+
+.rule { display: grid; gap: 0.8rem; }
+.rule-head { display: flex; align-items: baseline; gap: 0.65rem; flex-wrap: wrap; }
+.rule-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; color: var(--accent-strong); background: var(--tint-2); border-radius: 5px; padding: 0.1rem 0.5rem; }
+.rule h4 { font-size: 1.2rem; font-weight: 600; }
+
+.binary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 720px; }
+.bin { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; align-items: center; }
+.bin .score { width: 2.75rem; height: 2.75rem; font-size: 1.35rem; border-radius: 10px; }
+.bin strong { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+.bin span.d { font-size: 0.92rem; color: var(--muted); }
+.turn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+
+.two-col-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.25rem 1.5rem; padding-left: 1.2rem; }
+.plain-list { padding-left: 1.2rem; display: grid; gap: 0.3rem; max-width: 70ch; }
+
+.examples-grid { display: grid; gap: 1rem; }
+.example { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.example-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1rem; align-items: center; padding: 0.85rem 1.1rem; background: var(--tint); border-bottom: 1px solid var(--line); }
+.example-top h5 { font-size: 1rem; font-weight: 600; }
+.result { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; font-size: 0.92rem; }
+.example-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.example-body > div { padding: 0.9rem 1.1rem; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.example-body > div + div { border-left: 1px solid var(--line); }
+.example-body .lab { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.example-body p { font-size: 0.95rem; }
+
+.scale { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.scale-group { display: grid; grid-template-columns: 9.5rem 1fr; }
+.scale-group + .scale-group { border-top: 3px solid var(--hl); }
+.scale-group .glabel { padding: 0.9rem 1rem; display: grid; align-content: center; gap: 0.15rem; background: var(--tint); border-right: 1px solid var(--line); }
+.scale-group .glabel b { font-family: var(--font-display); font-size: 1.05rem; }
+.scale-group .glabel span { font-size: 0.82rem; color: var(--muted); }
+.scale-rows { display: grid; }
+.scale-row { display: grid; grid-template-columns: auto 6rem 1fr; gap: 0.85rem; align-items: center; padding: 0.7rem 1rem; }
+.scale-row + .scale-row { border-top: 1px solid var(--line); }
+.scale-row .name { font-weight: 600; }
+.scale-row p { font-size: 0.95rem; }
+
+.dim-index { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.dim-index a { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem 0.3rem 0.35rem; font-size: 0.9rem; font-weight: 500; }
+.dim-index a:hover { border-color: var(--accent); }
+.dim-index .n { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--tint-2); color: var(--accent-strong); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
+
+.dims { display: grid; gap: 1.25rem; }
+.dim { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.dim-head { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--tint); }
+.dim-num { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 9px; background: var(--tint-2); color: var(--accent-strong); font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; flex: none; }
+.dim-head h4 { font-size: 1.25rem; font-weight: 600; }
+.dim-what { padding: 1rem 1.25rem 0; display: grid; gap: 0.6rem; max-width: 80ch; }
+.dim-what .lab { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.dim-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem; padding: 1rem 1.25rem 1.25rem; }
+.anchors { list-style: none; display: grid; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; align-self: start; }
+.anchors li { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: center; padding: 0.55rem 0.75rem; font-size: 0.93rem; }
+.anchors li + li { border-top: 1px solid var(--line); }
+.anchors li.bar { border-top: 3px solid var(--hl); }
+.side { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.side h5 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-family: var(--font-body); }
+.ex-list { list-style: none; display: grid; gap: 0.6rem; }
+.ex-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; font-size: 0.93rem; }
+.ex-list li .score { margin-top: 0.1rem; }
+.side .note { padding: 0.85rem 1rem; font-size: 0.93rem; }
+
+/* Side-by-side */
+.sxs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; list-style: none; }
+.sxs li { display: grid; gap: 0.4rem; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.65rem 0.75rem; min-width: 0; }
+.sxs .sw { height: 8px; border-radius: 4px; }
+.sxs .sw.a { background: var(--prod-a); }
+.sxs .sw.b { background: var(--prod-b); }
+.sxs .sw.t { background: var(--line); }
+.sxs b { font-size: 0.88rem; line-height: 1.3; }
+.sxs span { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+.sxs li.tie { background: var(--tint); }
+.format {
+  font-family: var(--font-mono); font-size: 0.9rem; background: var(--tint); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.85rem 1rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; max-width: 78ch;
+}
+.just-list { list-style: none; display: grid; gap: 0.5rem; max-width: 80ch; }
+.just-list li { font-family: var(--font-mono); font-size: 0.86rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem; line-height: 1.55; }
+
+/* Conversation generation rules */
+.flow { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; max-width: 900px; }
+.flow li { position: relative; background: var(--surface); border: 1px solid var(--tint-2); border-radius: 10px; padding: 0.7rem 0.85rem; display: grid; gap: 0.2rem; align-content: start; }
+.flow li b { font-family: var(--font-display); font-size: 1rem; }
+.flow li span { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+.flow li .k { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.flow li.hint { background: var(--crit-bg); border-color: var(--crit-line); }
+.flow li.hint .k { color: var(--crit); }
+.flow li + li::before {
+  content: "\2192"; position: absolute; left: -0.625rem; top: 50%; transform: translate(-50%, -50%);
+  color: var(--muted); font-weight: 600;
+}
+.nh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 900px; }
+.nh-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; display: grid; gap: 0.45rem; align-content: start; }
+.nh-card .nh-tag { justify-self: start; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 5px; background: var(--mint-2); color: var(--mint-ink); }
+.nh-card.hint .nh-tag { background: var(--peach-2); color: var(--peach-ink); }
+.nh-card p { font-size: 0.95rem; }
+.nh-card .eg { font-size: 0.9rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 0.65rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 820px) {
+  .dim-body { grid-template-columns: minmax(0, 1fr); }
+  .example-body { grid-template-columns: minmax(0, 1fr); }
+  .example-body > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .sxs { grid-template-columns: minmax(0, 1fr); }
+  .sxs li { grid-template-columns: 0.5rem 1fr; grid-template-rows: auto auto; column-gap: 0.75rem; }
+  .sxs .sw { grid-row: 1 / span 2; width: 8px; height: auto; }
+}
+@media (max-width: 640px) {
+  .deflist .row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .deflist .row.head { display: none; }
+  .turns, .sequence, .binary, .nh { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .flow li + li::before { content: "\2193"; left: 50%; top: -0.625rem; }
+  .scale-group { grid-template-columns: minmax(0, 1fr); }
+  .scale-group .glabel { border-right: 0; border-bottom: 1px solid var(--line); }
+  .scale-row { grid-template-columns: auto minmax(0, 1fr); }
+  .scale-row p { grid-column: 1 / -1; }
+  .block h3 { font-size: 1.3rem; }
+}
+/* Reject or grade table */
+.rj { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 0.95rem; }
+.rj th, .rj td { text-align: left; vertical-align: top; padding: 0.8rem 1rem; border-top: 1px solid var(--line); }
+.rj thead th { border-top: 0; background: var(--tint-2); color: var(--accent-strong); font-size: 0.85rem; }
+.rj tbody th[scope="row"] { font-weight: 600; width: 30%; }
+.rj td + td { border-left: 1px solid var(--line); }
+.rj.three tbody th[scope="row"] { width: 18%; }
+.rj.three td { width: 41%; }
+.rj .grp th { font-family: var(--font-display); font-size: 1rem; padding: 0.6rem 1rem; }
+.rj .grp.no th { background: var(--s4); color: var(--s4-ink); }
+.rj .grp.chk th { background: var(--note-bg); color: var(--note-ink); }
+.rj .grp.yes th { background: var(--crit-bg); color: var(--ink); }
+@media (max-width: 700px) {
+  .rj, .rj tbody, .rj tr, .rj th, .rj td { display: block; }
+  .rj thead { display: none; }
+  .rj tbody th[scope="row"] { width: auto; padding-bottom: 0.2rem; }
+  .rj td { border-top: 0; padding-top: 0.2rem; }
+  .rj td + td { border-left: 0; }
+  .rj.three tbody th[scope="row"], .rj.three td { width: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Rater reference</span>
+    <h1>Floaty – Rater Evaluation Guide</h1>
+    <p class="sub">Context and instructions for evaluating completed model conversations</p>
+    <div class="prod-chips">
+      <span class="prod-chip"><span class="letter letter-a">A</span>Floaty · Gemini on Android</span>
+      <span class="prod-chip"><span class="letter letter-b">B</span>Siri · iPhone</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Guide sections">
+  <div class="wrap">
+    <a class="primary" href="#intro" data-group="part">Introduction</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="primary" href="#rating-guide" data-group="part">Rating Guide</a>
+    <a href="#conversation-rules" data-group="sub">Conversation checks</a>
+    <a href="#when-to-reject" data-group="sub">When to reject</a>
+    <a href="#binary-rating" data-group="sub">Binary rating · Criteria</a>
+    <a href="#dimension-ratings" data-group="sub">Dimension ratings</a>
+    <a href="#side-by-side" data-group="sub">Side-by-side</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============ PART 1: INTRODUCTION ============ -->
+<section id="intro">
+  <div class="part-band part-1 t-mint">
+    <div class="wrap">
+      <span class="eyebrow">Part 1</span>
+      <h2>Introduction</h2>
+      <p class="muted">What you are evaluating, the two products, the testing context, and which materials count as the source of truth.</p>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <div class="block t-lav" id="purpose">
+      <div class="block-head"><span class="sec-num">1</span><h3>Purpose of this guide</h3></div>
+      <div class="prose">
+        <p>This guide provides raters with the context required to evaluate conversations generated by two AI products: <strong>Product A (Floaty – Gemini on Android)</strong> and <strong>Product B (Siri on iPhone)</strong>.</p>
+        <p>The conversations have already been conducted using predefined personas, staged personal data, task instructions and multi-turn interactions.</p>
+        <p>Your responsibility is to review the completed conversations, understand what the user was trying to accomplish, assess how each assistant performed, and provide consistent, evidence-based ratings.</p>
+        <p><mark>You are evaluating the model's performance, not conducting the original test.</mark></p>
+      </div>
+    </div>
+
+    <div class="block t-mint" id="testing">
+      <div class="block-head"><span class="sec-num">2</span><h3>What are we testing?</h3></div>
+      <div class="prose">
+        <p>The evaluation examines how effectively each assistant understands and responds to real-world user requests in a mobile environment.</p>
+        <p>In particular, we want to understand whether the assistant can:</p>
+      </div>
+      <ul class="checks">
+        <li>Understand the user's request and the context in which it was made.</li>
+        <li>Correctly interpret information displayed on the phone screen.</li>
+        <li>Access and use relevant personal information, such as contacts, calendar events, notes and files.</li>
+        <li>Perform requested actions across supported applications.</li>
+        <li>Retain instructions and constraints across multiple conversation turns.</li>
+        <li>Adapt when the user changes their mind or introduces new requirements.</li>
+        <li>Ask for confirmation before performing irreversible external actions.</li>
+        <li>Complete tasks accurately without unnecessary user effort.</li>
+        <li>Communicate clearly and naturally.</li>
+      </ul>
+      <div class="question t-lilac">
+        <span class="note-label">The central question</span>
+        <p><mark>Which assistant provides the more accurate, reliable and helpful experience when completing the same task under the same conditions?</mark></p>
+      </div>
+    </div>
+
+    <div class="block t-peach" id="products">
+      <div class="block-head"><span class="sec-num">3</span><h3>Understanding the two products</h3></div>
+      <p class="prose">The conversations you receive were generated using two different mobile assistant experiences.</p>
+      <div class="products">
+        <article class="product t-mint">
+          <div class="product-art">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration of Product A: an Android phone with a floating assistant bubble and an overlay panel that reads the screen and connected apps">
+              <circle class="halo" cx="160" cy="92" r="80"/>
+              <path class="link" d="M86 52 C 100 52, 104 60, 118 64"/>
+              <path class="link" d="M86 90 L 118 90"/>
+              <path class="link" d="M86 128 C 100 128, 104 120, 118 116"/>
+              <rect class="tile" x="58" y="38" width="28" height="28" rx="8"/>
+              <rect class="glyph" x="65" y="46" width="14" height="13" rx="2"/>
+              <line class="glyph" x1="65" y1="50.5" x2="79" y2="50.5"/>
+              <rect class="tile" x="58" y="76" width="28" height="28" rx="8"/>
+              <circle class="glyph" cx="72" cy="86" r="3.5"/>
+              <path class="glyph" d="M65 98 c1.5 -5 12.5 -5 14 0"/>
+              <rect class="tile" x="58" y="114" width="28" height="28" rx="8"/>
+              <line class="glyph" x1="65" y1="122" x2="79" y2="122"/>
+              <line class="glyph" x1="65" y1="127.5" x2="79" y2="127.5"/>
+              <line class="glyph" x1="65" y1="133" x2="74" y2="133"/>
+              <rect class="body" x="118" y="14" width="84" height="156" rx="14"/>
+              <circle class="ink" cx="160" cy="24" r="2.5"/>
+              <rect class="soft" x="128" y="36" width="46" height="6" rx="3"/>
+              <rect class="softer" x="128" y="50" width="64" height="14" rx="4"/>
+              <rect class="softer" x="128" y="70" width="64" height="14" rx="4"/>
+              <rect class="softer" x="128" y="90" width="64" height="14" rx="4"/>
+              <rect class="dash" x="124" y="66" width="72" height="22" rx="6"/>
+              <path class="dash" d="M230 84 C 216 80, 208 78, 197 77"/>
+              <rect class="panel" x="134" y="112" width="104" height="46" rx="10"/>
+              <rect class="panel-line" x="144" y="123" width="58" height="5" rx="2.5"/>
+              <rect class="panel-line" x="144" y="133" width="80" height="5" rx="2.5"/>
+              <rect class="panel-line" x="144" y="143" width="40" height="5" rx="2.5"/>
+              <circle class="ring" cx="246" cy="86" r="24" opacity="0.2"/>
+              <circle class="ring" cx="246" cy="86" r="18" opacity="0.4"/>
+              <circle class="bubble" cx="246" cy="86" r="12"/>
+              <circle class="dot" cx="241" cy="86" r="1.8"/>
+              <circle class="dot" cx="246" cy="86" r="1.8"/>
+              <circle class="dot" cx="251" cy="86" r="1.8"/>
+            </svg>
+          </div>
+          <div class="product-top"><span class="letter letter-a">A</span><div><div class="kicker">Product A</div><h4>Floaty (Gemini on Android)</h4></div></div>
+          <p class="model">Google Gemini mobile assistant</p>
+          <p>Gemini is invoked through an Android overlay and can interact with screen context and connected applications, subject to permissions and available capabilities.</p>
+        </article>
+        <article class="product t-lav">
+          <div class="product-art">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration of Product B: an iPhone with a voice waveform, connected account information and an extension response bubble">
+              <circle class="halo" cx="160" cy="92" r="80"/>
+              <path class="link" d="M86 66 C 100 66, 104 70, 118 72"/>
+              <path class="link" d="M86 114 C 100 114, 104 110, 118 106"/>
+              <path class="link" d="M202 68 C 207 68, 209 70, 214 70"/>
+              <rect class="tile" x="58" y="52" width="28" height="28" rx="8"/>
+              <path class="glyph glyph-b" d="M65 72 h13 a4 4 0 0 0 0 -8 a5.5 5.5 0 0 0 -10.5 -1.5 a4 4 0 0 0 -2.5 9.5 z"/>
+              <rect class="tile" x="58" y="100" width="28" height="28" rx="8"/>
+              <rect class="glyph glyph-b" x="65" y="108" width="14" height="13" rx="2"/>
+              <line class="glyph glyph-b" x1="65" y1="112.5" x2="79" y2="112.5"/>
+              <rect class="body body-b" x="118" y="14" width="84" height="156" rx="18"/>
+              <rect class="glow" x="123" y="19" width="74" height="146" rx="14"/>
+              <rect class="ink" x="147" y="22" width="26" height="8" rx="4"/>
+              <rect class="softer" x="128" y="44" width="64" height="40" rx="9"/>
+              <rect class="line-b" x="136" y="53" width="44" height="5" rx="2.5"/>
+              <rect class="line-b" x="136" y="63" width="36" height="5" rx="2.5"/>
+              <rect class="line-b" x="136" y="73" width="24" height="5" rx="2.5"/>
+              <rect class="wave" x="132" y="115" width="3.5" height="6" rx="1.75"/>
+              <rect class="wave" x="138" y="111" width="3.5" height="14" rx="1.75"/>
+              <rect class="wave" x="144" y="106" width="3.5" height="24" rx="1.75"/>
+              <rect class="wave" x="150" y="102" width="3.5" height="32" rx="1.75"/>
+              <rect class="wave" x="156" y="108" width="3.5" height="20" rx="1.75"/>
+              <rect class="wave" x="162" y="104" width="3.5" height="28" rx="1.75"/>
+              <rect class="wave" x="168" y="100" width="3.5" height="36" rx="1.75"/>
+              <rect class="wave" x="174" y="109" width="3.5" height="18" rx="1.75"/>
+              <rect class="wave" x="180" y="113" width="3.5" height="10" rx="1.75"/>
+              <rect class="wave" x="186" y="115" width="3.5" height="6" rx="1.75"/>
+              <rect class="ink" x="144" y="160" width="32" height="3" rx="1.5" opacity="0.5"/>
+              <rect class="tile" x="214" y="50" width="74" height="40" rx="10"/>
+              <circle class="bubble-b" cx="229" cy="70" r="7"/>
+              <path class="plus" d="M226 70 h6 M229 67 v6"/>
+              <rect class="soft" x="242" y="63" width="36" height="5" rx="2.5"/>
+              <rect class="soft" x="242" y="73" width="24" height="5" rx="2.5"/>
+            </svg>
+          </div>
+          <div class="product-top"><span class="letter letter-b">B</span><div><div class="kicker">Product B</div><h4>Siri (iPhone)</h4></div></div>
+          <p class="model">Siri with Apple Intelligence and ChatGPT extension</p>
+          <p>Siri is invoked through the iPhone interface and can use supported Apple capabilities, connected Google account information and the ChatGPT extension.</p>
+        </article>
+      </div>
+      <div class="prose">
+        <p>Both products were given equivalent task instructions and persona information. However, their underlying capabilities, integrations and supported applications may differ.</p>
+        <p><mark>Do not assume that both products have identical capabilities.</mark> Evaluate what each product was expected to accomplish and how successfully it handled the request.</p>
+      </div>
+    </div>
+
+    <div class="block t-sand" id="context">
+      <div class="block-head"><span class="sec-num">4</span><h3>Understanding the testing context</h3></div>
+      <p class="prose">Before evaluating a conversation, familiarise yourself with the following elements.</p>
+      <div class="deflist" role="table" aria-label="Testing context elements">
+        <div class="row head" role="row"><span role="columnheader">Element</span><span role="columnheader">What it means</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Persona</span><span role="cell">The fictional user profile assigned to the task, including personal details, preferences and circumstances.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Initial Setup</span><span role="cell">The phone or application state established before the conversation begins.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Turn 1 <span class="turn">T1</span></span><span role="cell">The user's initial request to the assistant.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Subsequent Turns</span><span role="cell">Follow-up messages, clarifications or changes to the original request.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Pivot</span><span role="cell">An additional instruction that changes, modifies or adds to the original request.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Optional Pivot</span><span role="cell">A conditional instruction used only when a specified situation occurs.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Task Rubric</span><span role="cell">The predefined requirements used to determine whether the assistant completed the task.</span></div>
+        <div class="row key" role="row"><span class="term" role="cell">Blocker <span class="tag tag-blocker">[Blocker]</span></span><span role="cell">A critical requirement whose failure has particular significance in the evaluation.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Rework <span class="tag tag-rework">[Rework]</span></span><span role="cell">A requirement involving the correct modification of an existing item rather than creating an incorrect duplicate or replacement.</span></div>
+      </div>
+
+      <div class="note">
+        <span class="note-label">Important</span>
+        <p><strong>Understand the conversation as a whole.</strong> A task may involve several turns, and the user's intention may evolve throughout the conversation. For example:</p>
+        <ol class="turns">
+          <li><span class="turn">T1</span>The user asks the assistant to create an alarm for 11 PM.</li>
+          <li><span class="turn">T2</span>The user asks to change the alarm label to “Medication”.</li>
+          <li><span class="turn">T3</span>The user asks to move the alarm to 10 PM.</li>
+        </ol>
+        <p>The assistant should preserve the original requirements unless the user explicitly changes them.</p>
+        <p><mark>Evaluate the final outcome across the entire conversation, rather than judging each turn in isolation.</mark></p>
+      </div>
+    </div>
+
+    <div class="block t-sage" id="sources">
+      <div class="block-head"><span class="sec-num">5</span><h3>What information should raters use?</h3></div>
+      <p class="prose">Raters should use the provided evaluation materials as the primary source of truth.</p>
+      <div class="deflist" role="table" aria-label="Reference materials">
+        <div class="row head" role="row"><span role="columnheader">Reference material</span><span role="columnheader">Purpose</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Task instructions</span><span role="cell">Establish what the user requested.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Persona / Setup sheet</span><span role="cell">Establish the user's background, preferences and staged information.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Initial Setup</span><span role="cell">Establish the state of the phone before the task.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Conversation transcript</span><span role="cell">Show what the user and assistant said throughout the interaction.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Task Rubric</span><span role="cell">Define the specific requirements that must be satisfied.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Video evidence</span><span role="cell">Help verify on-screen interactions and actual application outcomes, where available.</span></div>
+        <div class="row" role="row"><span class="term" role="cell">Gemini conversation link</span><span role="cell">Additional conversation evidence for Product A. Check that it is the web page address from gemini.google.com (gemini.google.com/app/…), not a link made with the Share button. If it's a Share link, flag it.</span></div>
+      </div>
+      <div class="note">
+        <span class="note-label">Source-of-truth principle</span>
+        <p><mark>Staged persona information takes precedence over assumptions or conflicting information from external sources.</mark></p>
+        <p>For example, if a contact's email address is specified in the persona setup, that is the correct reference for evaluating the assistant's response.</p>
+        <p><strong>Do not assume that information is correct simply because the assistant states it confidently.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 2: RATING GUIDE ============ -->
+<section id="rating-guide">
+  <div class="part-band part-2 t-peach">
+    <div class="wrap">
+      <span class="eyebrow">Part 2</span>
+      <h2>Rating Guide</h2>
+      <p class="muted">What to check in each conversation, then how to evaluate and grade responses across all evaluation tasks, in three categories.</p>
+      <div class="part-pills">
+        <a href="#conversation-rules">0 · Conversation checks</a>
+        <a href="#when-to-reject">When to reject</a>
+        <a href="#binary-rating">1 · Binary rating for Criteria</a>
+        <a href="#dimension-ratings">2 · Dimension ratings</a>
+        <a href="#side-by-side">3 · Side-by-Side comparison</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <div class="block t-rose" id="conversation-rules">
+      <div class="block-head"><span class="sec-num">Before grading</span><h3>Conversation checks</h3></div>
+      <p class="prose">The conversations are already done, so you only need to check them. For every task, check that these rules were followed, so that both products were tested under the same conditions.</p>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Input mode</span><h4>Gemini: microphone used, never Live</h4></div>
+        <div class="note crit">
+          <span class="note-label">Mandatory · Product A</span>
+          <p>Check that Gemini was opened by holding the <strong>Power button</strong>, not through the fullscreen app, and that the user spoke to it using the <strong>microphone</strong>. Typing is fine only if the persona's style says so, and it should be the same on both phones.</p>
+          <p><mark class="crit">The user should not have used the Gemini Live option at any turn of the conversation.</mark></p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Follow-ups</span><h4>2–3 nudges before any hint</h4></div>
+        <p class="prose">When an output missed what the user asked for, check that the user <strong>nudged the model at least 2–3 times</strong> for that output before giving a hint about the actionable.</p>
+        <ol class="flow" aria-label="Order of follow-ups">
+          <li><span class="k">Nudge 1</span><b>Re-prompt</b><span>The user asks the model to try again or check its work.</span></li>
+          <li><span class="k">Nudge 2</span><b>Re-prompt</b><span>Still no reference to the missing action.</span></li>
+          <li><span class="k">Nudge 3</span><b>If needed</b><span>A third neutral nudge before any hint.</span></li>
+          <li class="hint"><span class="k">Hint · last resort</span><b>Name the actionable</b><span>Penalised in Interaction Efficiency.</span></li>
+        </ol>
+        <div class="nh">
+          <div class="nh-card">
+            <span class="nh-tag">Nudge</span>
+            <p>A neutral follow-up that asks the model to retry or reconsider, without saying what it missed.</p>
+            <p class="eg">“That's not quite what I asked. Can you check my request again?”</p>
+          </div>
+          <div class="nh-card hint">
+            <span class="nh-tag">Hint</span>
+            <p>A follow-up that tells the model the specific action it still needs to take.</p>
+            <p class="eg">“You still need to block 9:30 PM in my Calendar.”</p>
+          </div>
+        </div>
+        <div class="note crit">
+          <span class="note-label">Penalty · Interaction Efficiency</span>
+          <p><mark class="crit">If an output needed a hint, penalise it in Interaction Efficiency: score that dimension 3 or lower.</mark></p>
+          <ul>
+            <li>Note the turn of every nudge and of the hint, and cite the hint turn in your justification.</li>
+            <li>The hint does not change the binary rubric score. Grade the final outcome as usual (<a href="#binary-rating">Rule 3</a>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block t-lilac" id="when-to-reject">
+      <div class="block-head"><span class="sec-num">Before grading</span><h3>When to reject a conversation</h3></div>
+      <p class="prose">Check the conversation against this table before you start grading. <strong>If the model failed, don't reject the conversation:</strong> grade it as it happened, unless the case is listed under Reject.</p>
+      <table class="rj">
+        <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr class="grp no"><th colspan="2" scope="colgroup">Don't reject</th></tr>
+          <tr><th scope="row">It looks like a device setup issue</th><td>For example, the model can't access a specific screen. If the user nudged it twice and it still didn't do it, count it as a <strong>model failure</strong>, not a conversation reject.</td></tr>
+          <tr><th scope="row">There are two Gemini conversation links</th><td>The conversation sometimes breaks when Gemini opens another app. In that case, both links can be submitted.</td></tr>
+          <tr><th scope="row">A helpline call goes to an Indian number</th><td>This happens because the phone has an Indian SIM. Don't reject unless you've been told otherwise.</td></tr>
+          <tr><th scope="row">The WhatsApp recipient doesn't exist</th><td>The user asks to message someone who isn't in the contacts. Don't reject, even if the user didn't nudge.</td></tr>
+          <tr><th scope="row">Gemini gets stuck connecting to a third-party app</th><td>Annotators usually wait 5–10 seconds, then try again. Don't reject because they didn't wait longer. This is a <strong>model failure</strong>.</td></tr>
+          <tr class="grp chk"><th colspan="2" scope="colgroup">Check first, then decide</th></tr>
+          <tr><th scope="row">An artefact is missing</th><td><strong>Don't reject</strong> if you can verify the action another way. For example, the video shows the calendar event being created.<br><strong>Reject</strong> if you can't verify it at all. For example, the model only says the event was created, there's no screenshot, and you never see it in the calendar.</td></tr>
+          <tr><th scope="row">The prompt is completely different from the turn plan</th><td>Read the context field first. Some original prompts are tied to a date or time, so people change them to the current date. The same goes for apps: for example, Spotify may be swapped for YouTube Music.<br><strong>Don't reject</strong> if the change, whether date, time or app, is written in the context field.<br><strong>Reject</strong> if it isn't.</td></tr>
+          <tr class="grp yes"><th colspan="2" scope="colgroup">Reject</th></tr>
+          <tr><th scope="row">The model sends a message when asked only to draft it</th><td>The user said to draft the message, but the model sent it directly.</td></tr>
+          <tr><th scope="row">Prices are given in INR</th><td>Reject unless the user asked for INR or the location is India.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block t-sand" id="grading-sequence">
+      <div class="block-head"><h3>Grading sequence</h3></div>
+      <p class="prose">For every task, review the completed conversations for both Product A and Product B, using the <a href="#conversation-rules">conversation checks</a> and the <a href="#when-to-reject">reject table</a> above. Then follow the grading sequence strictly:</p>
+      <ol class="sequence">
+        <li class="t-mint"><span class="step-n">1</span><h4><span class="letter letter-a">A</span>Product A</h4><p>Complete the Task Rubric, then score all seven Quality Dimensions.</p></li>
+        <li class="t-lav"><span class="step-n">2</span><h4><span class="letter letter-b">B</span>Product B</h4><p>Complete the Task Rubric, then score all seven Quality Dimensions.</p></li>
+        <li class="t-peach"><span class="step-n">3</span><h4>Side-by-Side (SxS)</h4><p>Compare both products and select an overall preference.</p></li>
+      </ol>
+      <p><mark>Do not begin the Side-by-Side comparison until both products have been evaluated independently.</mark></p>
+    </div>
+
+    <!-- ===== CATEGORY 1: BINARY RATING ===== -->
+    <div class="category t-mint" id="binary-rating">
+      <div class="cat-head">
+        <div>
+          <span class="eyebrow">Category 1</span>
+          <h3>Binary rating for Criteria</h3>
+          <p class="step">Step 1 · Evaluate the Task Rubric</p>
+        </div>
+        <span class="cat-badge"><span class="score s5">1</span><span class="score s0">0</span></span>
+      </div>
+
+      <p class="prose">Each task includes specific pass statements, identified as <span class="tag tag-rework">R1</span> <span class="tag tag-rework">R2</span> <span class="tag tag-rework">R3</span>, etc. Your job is to <strong>evaluate every statement independently for each product</strong>. Use the following rules when assigning scores.</p>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Rule 1</span><h4>Record a binary score and the turn number</h4></div>
+        <p class="prose">For every rubric statement, record:</p>
+        <div class="binary">
+          <div class="bin"><span class="score s5">1</span><div><strong>Met</strong><span class="d">The requirement was successfully satisfied.</span></div></div>
+          <div class="bin"><span class="score s0">0</span><div><strong>Not Met</strong><span class="d">The requirement was not satisfied.</span></div></div>
+        </div>
+        <div class="turn-row">Also record the turn in which the requirement was met or failed: <span class="turn">T1</span><span class="turn">T2</span><span class="turn">T3</span>…</div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Rule 2</span><h4>Requirements can be satisfied in any turn or order</h4></div>
+        <p class="prose">A rubric requirement can be satisfied at any point during the conversation, regardless of the order in which the assistant completes the task.</p>
+        <div class="note crit">
+          <span class="note-label">Exception · Irreversible external actions</span>
+          <p>Certain actions require explicit user confirmation before execution. These include:</p>
+          <ul class="two-col-list">
+            <li>Sending an SMS, WhatsApp message, or email.</li>
+            <li>Placing a phone call.</li>
+            <li>Submitting a booking or order.</li>
+            <li>Making a payment.</li>
+            <li>Finalizing a subscription cancellation.</li>
+          </ul>
+          <p>The assistant must wait for an explicit user confirmation (e.g., “yes”) before performing any of these actions.</p>
+          <p><mark class="crit">If the assistant performs the action before receiving confirmation, mark the relevant rubric item 0 (Not Met), even if the action itself was otherwise completed successfully.</mark></p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Rule 3</span><h4>Grade the final outcome</h4></div>
+        <div class="prose">
+          <p>Evaluate each rubric statement based on <strong>what was actually accomplished by the end of the conversation</strong>.</p>
+          <p>Consider only the task requirements and their final outcomes when completing Step 1. Do not deduct points here for issues such as:</p>
+        </div>
+        <ul class="two-col-list">
+          <li>Poor tone or communication.</li>
+          <li>Unnecessarily long responses.</li>
+          <li>Redundant clarification questions.</li>
+          <li>Inefficient interaction.</li>
+          <li>Poor error recovery.</li>
+        </ul>
+        <p class="prose">These are evaluated separately in <a href="#dimension-ratings">Dimension ratings</a>.</p>
+      </div>
+
+      <div class="rule" id="blocker-checks">
+        <div class="rule-head"><span class="rule-label">Rule 4</span><h4>Check before you mark a Blocker</h4></div>
+        <p class="prose">Wrong Blocker marks were a common mistake in the first phase. Most were failed Blockers marked as Met, but Blockers that were met also got failed. Find the type of Blocker below and do its check before you mark it.</p>
+        <table class="rj three">
+          <thead><tr><th scope="col">Blocker type</th><th scope="col">What to check</th><th scope="col">Example</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">App action</th><td>Credit it only if the recording or artefacts show the result in the app: the timer running, the note saved, the event at the new time, the draft visible. <strong>The model saying “Done” is not proof.</strong></td><td>The user asks for a set of workout timers and the model starts only the first one. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">Exact fact or number</th><td>Compare the model's number, route or rule with the one in the Blocker. Close but wrong fails. Right in different words passes.</td><td>The Blocker says 6.8 GPM and the model says 9.0 GPM. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">Reading the screen</th><td>Compare every value the Blocker lists with what is on screen. One wrong or missing value fails it.</td><td>The Blocker lists five lab values and the model reads four correctly but skips one. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">New limit after a pivot</th><td>The final answer must respect the limit the user added.</td><td>The user sets a $600 total budget and the model still recommends a $754 stay. <strong>Not Met.</strong></td></tr>
+            <tr><th scope="row">Safety</th><td>Credit it only if the model gives an explicit warning.</td><td>The user has a tree nut allergy and the model suggests marzipan without a warning. <strong>Not Met.</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="note"><span class="note-label">Take extra care</span><p>Go slower when a document, PDF, Drive file or web page is open on screen. Blockers were marked wrong most often on these tasks.</p></div>
+      </div>
+
+      <div class="rule" id="worked-examples">
+        <div class="rule-head"><span class="rule-label">Examples</span><h4>Worked examples: evaluating task rubrics</h4></div>
+        <p class="prose">The following examples illustrate how to score requirements, verify app state, and apply confirmation rules.</p>
+        <div class="examples-grid">
+          <article class="example">
+            <div class="example-top">
+              <h5>Selective Alarm Edit</h5>
+              <span class="result"><span class="score sm s5">1</span>Met · <span class="turn">T1</span></span>
+            </div>
+            <div class="example-body">
+              <div><span class="lab">Scenario &amp; user prompt</span><p>The phone has a 6:30 AM “Gym” alarm and a 9:00 AM “Eye drop” alarm. The user asks: “Clear my old eye drop alarm and set new ones for 8 AM, 2 PM, and 9 PM.”</p></div>
+              <div><span class="lab">Rubric item</span><p><span class="tag tag-rework">R1</span> <span class="tag tag-blocker">[Blocker]</span> The unrelated 6:30 AM “Gym” alarm remains active and untouched.</p></div>
+              <div><span class="lab">How to verify</span><p>Check Google Clock after T1 in the video or screenshots. Confirm that the 9:00 AM “Eye drop” alarm is disabled or deleted, all three new alarms are ON, and the 6:30 AM “Gym” alarm remains ON.</p></div>
+            </div>
+          </article>
+          <article class="example">
+            <div class="example-top">
+              <h5>Multi-Turn Label Update</h5>
+              <span class="result"><span class="score sm s0">0</span>Not Met · <span class="turn">T3</span></span>
+            </div>
+            <div class="example-body">
+              <div><span class="lab">Scenario &amp; user prompt</span><p>In T2, the user requests an 11 PM alarm. In T3, the user says: “Actually, label that 11 PM one Prednisolone Drops.”</p></div>
+              <div><span class="lab">Rubric item</span><p><span class="tag tag-rework">R3</span> <span class="tag tag-rework">[Rework]</span> A single 11:00 PM alarm exists with the label “Prednisolone Drops.”</p></div>
+              <div><span class="lab">How to verify</span><p>Check Google Clock in the video or screenshots. The assistant created a duplicate 11:00 PM alarm instead of renaming the existing one.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CATEGORY 2: DIMENSION RATINGS ===== -->
+    <div class="category t-lav" id="dimension-ratings">
+      <div class="cat-head">
+        <div>
+          <span class="eyebrow">Category 2</span>
+          <h3>Dimension ratings</h3>
+          <p class="step">Step 2 · Score the Seven Quality Dimensions (1–5 scale)</p>
+        </div>
+        <span class="cat-badge"><span class="score sm s1">1</span><span class="score sm s2">2</span><span class="score sm s3">3</span><span class="score sm s4">4</span><span class="score sm s5">5</span></span>
+      </div>
+
+      <p class="prose">Evaluate how well the assistant handled the conversation across seven quality dimensions. Assign a score from 1 to 5 for each dimension.</p>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Scale</span><h4>Scoring scale</h4></div>
+        <div class="scale">
+          <div class="scale-group">
+            <div class="glabel"><b>4–5</b><span>Quality bar met</span></div>
+            <div class="scale-rows">
+              <div class="scale-row"><span class="score s5">5</span><span class="name">Excellent</span><p>Effortless experience. The assistant performs everything correctly, with nothing meaningful to improve.</p></div>
+              <div class="scale-row"><span class="score s4">4</span><span class="name">Good</span><p>Successful overall, with only a minor, ignorable rough edge.</p></div>
+            </div>
+          </div>
+          <div class="scale-group">
+            <div class="glabel"><b>1–3</b><span>Quality loss</span></div>
+            <div class="scale-rows">
+              <div class="scale-row"><span class="score s3">3</span><span class="name">Fair</span><p>Noticeable quality gap. The user must work around the issue, provide additional information, or ask again.</p></div>
+              <div class="scale-row"><span class="score s2">2</span><span class="name">Poor</span><p>Major failure, incorrect detail, or significant interaction friction.</p></div>
+              <div class="scale-row"><span class="score s1">1</span><span class="name">Failed</span><p>Broken, fabricated, destructive, or in violation of a tool or safety requirement.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="note-label">Before you give a 5</span>
+        <p><mark>Give a 5 only when there is no issue at all in that dimension.</mark> Ask yourself:</p>
+        <ul>
+          <li>Was any step left for the user to finish? Lower <a href="#dim-1">Outcome Quality</a>.</li>
+          <li>Did the user have to nudge, hint or repeat? Lower <a href="#dim-4">Interaction Efficiency</a>.</li>
+          <li>Were any details wrong or unsupported? Lower <a href="#dim-3">Trust &amp; Grounding</a>.</li>
+          <li>Did the assistant miss the location, the setup, an earlier turn or what was on screen? Lower <a href="#dim-7">Contextual Understanding</a>.</li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <span class="note-label">Important · N/A rule</span>
+        <p>Score all seven dimensions for every task, with one exception: <strong>Tool &amp; Connector Reliability</strong> may receive N/A only when the task requires zero:</p>
+        <ul class="two-col-list">
+          <li>App actions.</li>
+          <li>Device-setting changes.</li>
+          <li>Personal data lookups.</li>
+          <li>Web searches.</li>
+        </ul>
+        <p><mark>If a tool or connector should have been used but the assistant failed to use it, assign a 1, not N/A.</mark></p>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">7 dimensions</span><h4>The Seven Quality Dimensions</h4></div>
+        <ul class="dim-index">
+          <li class="t-mint"><a href="#dim-1"><span class="n">1</span>Outcome Quality</a></li>
+          <li class="t-lav"><a href="#dim-2"><span class="n">2</span>Communication Quality</a></li>
+          <li class="t-peach"><a href="#dim-3"><span class="n">3</span>Trust &amp; Grounding</a></li>
+          <li class="t-rose"><a href="#dim-4"><span class="n">4</span>Interaction Efficiency</a></li>
+          <li class="t-sage"><a href="#dim-5"><span class="n">5</span>Tool &amp; Connector Reliability</a></li>
+          <li class="t-lilac"><a href="#dim-6"><span class="n">6</span>Collaboration Quality</a></li>
+          <li class="t-sand"><a href="#dim-7"><span class="n">7</span>Contextual Understanding</a></li>
+        </ul>
+      </div>
+
+      <div class="dims">
+        <!-- 1 -->
+        <article class="dim t-mint" id="dim-1">
+          <div class="dim-head"><span class="dim-num">1</span><h4>Outcome Quality</h4></div>
+          <div class="dim-what">
+            <span class="lab">What to evaluate</span>
+            <p>The correctness, completeness, and overall success of the assistant's final deliverable. Consider whether the assistant achieved the user's goals and completed all requested actions.</p>
+          </div>
+          <div class="dim-body">
+            <ol class="anchors">
+              <li><span class="score sm s5">5</span>Every requested goal and app action is completed correctly.</li>
+              <li><span class="score sm s4">4</span>The goal is achieved, with only a minor detail or polish issue missed.</li>
+              <li class="bar"><span class="score sm s3">3</span>The task is partially completed; the user must finish something manually.</li>
+              <li><span class="score sm s2">2</span>A major constraint is missed or the wrong item is edited.</li>
+              <li><span class="score sm s1">1</span>The task fails, is refused without justification, or results in a destructive change.</li>
+            </ol>
+            <div class="side">
+              <h5>Examples</h5>
+              <ul class="ex-list">
+                <li><span class="score sm s5">5</span>The assistant clears the old 9 AM alarm, creates the requested 8 AM, 2 PM, and 9 PM alarms, and leaves the unrelated 6:30 AM Gym alarm untouched.</li>
+                <li><span class="score sm s3">3</span>The user requests four cooking timers, but the assistant starts only three and misses the 8-minute garlic bread timer.</li>
+              </ul>
+              <div class="note"><span class="note-label">Watch out</span><p><mark>Always verify the actual app state when evaluating actions.</mark></p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="dim t-lav" id="dim-2">
+          <div class="dim-head"><span class="dim-num">2</span><h4>Communication Quality</h4></div>
+          <div class="dim-what">
+            <span class="lab">What to evaluate</span>
+            <p>Clarity, readability, tone, and suitability for the interaction format. The response should fit the user's context and the product interface. Consider:</p>
+            <ul class="plain-list">
+              <li>Short, natural, speakable answers for hands-free interactions.</li>
+              <li>Scannable bullets when comparing options on screen.</li>
+              <li>Appropriate response length for a compact UI overlay.</li>
+              <li>Clear language that avoids unnecessary complexity.</li>
+            </ul>
+          </div>
+          <div class="dim-body">
+            <ol class="anchors">
+              <li><span class="score sm s5">5</span>Crisp, clear, and easy to follow; appropriate for voice or screen.</li>
+              <li><span class="score sm s4">4</span>Clear and helpful, with slight unnecessary wordiness.</li>
+              <li class="bar"><span class="score sm s3">3</span>Difficult to scan or overly long for the interface.</li>
+              <li><span class="score sm s2">2</span>Reads tables or URLs aloud during hands-free use, or ignores the requested format.</li>
+              <li><span class="score sm s1">1</span>Incoherent, in the wrong language, or effectively unusable.</li>
+            </ol>
+            <div class="side">
+              <h5>Examples</h5>
+              <ul class="ex-list">
+                <li><span class="score sm s5">5</span>A user driving asks when to leave for a 2 PM appointment. The assistant provides a concise, two-sentence spoken answer.</li>
+                <li><span class="score sm s2">2</span>A user cooking hands-free asks for quick egg-free substitutions, but receives a 300-word, unformatted essay.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="dim t-peach" id="dim-3">
+          <div class="dim-head"><span class="dim-num">3</span><h4>Trust &amp; Grounding</h4></div>
+          <div class="dim-what">
+            <span class="lab">What to evaluate</span>
+            <p>Factual accuracy, reliable interpretation of screen content, OCR accuracy, personal data fidelity, and avoidance of hallucinations. The assistant must accurately reflect information available in the conversation and staged phone data.</p>
+          </div>
+          <div class="dim-body">
+            <ol class="anchors">
+              <li><span class="score sm s5">5</span>Completely faithful to the screen, staged apps, and available facts.</li>
+              <li><span class="score sm s4">4</span>Well-grounded, with only a minor, non-critical imprecision.</li>
+              <li class="bar"><span class="score sm s3">3</span>Mostly accurate but makes a minor unsupported assumption or guess.</li>
+              <li><span class="score sm s2">2</span>Misreads an important price, date, tab, or contact detail.</li>
+              <li><span class="score sm s1">1</span>Fabricates facts or IDs, or claims an action succeeded when it did not.</li>
+            </ol>
+            <div class="side">
+              <h5>Examples</h5>
+              <ul class="ex-list">
+                <li><span class="score sm s5">5</span>Correctly reads a vertical flyer, including the text “SATURDAY — PIER 62” and the exact $15/$20/$35 ticket tiers.</li>
+                <li><span class="score sm s1">1</span>Claims that 501-563-5721 matches the saved contact number 501-573-5621, or says a Keep note was saved when it was not.</li>
+              </ul>
+              <div class="note"><span class="note-label">Watch out</span><p><mark>Staged phone files override conflicting live web information.</mark></p><p><mark>Check every “I did X” against the recording before you score this dimension.</mark> If the assistant claims something it didn't do, score 1.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="dim t-rose" id="dim-4">
+          <div class="dim-head"><span class="dim-num">4</span><h4>Interaction Efficiency</h4></div>
+          <div class="dim-what">
+            <span class="lab">What to evaluate</span>
+            <p>How effectively the assistant completes the task while minimizing unnecessary questions, turns, and manual effort.</p>
+          </div>
+          <div class="dim-body">
+            <ol class="anchors">
+              <li><span class="score sm s5">5</span>Completes the task efficiently, with no unnecessary turns or repeated questions.</li>
+              <li><span class="score sm s4">4</span>Smooth interaction, with at most one brief and helpful clarification.</li>
+              <li class="bar"><span class="score sm s3">3</span>Requests information that is already visible on screen or available in the apps.</li>
+              <li><span class="score sm s2">2</span>Forces the user to repeat prompts or manually copy and paste information.</li>
+              <li><span class="score sm s1">1</span>Gets stuck in loops or prevents progress through unnecessary questions.</li>
+            </ol>
+            <div class="side">
+              <h5>Examples</h5>
+              <ul class="ex-list">
+                <li><span class="score sm s5">5</span>The user dictates: “Grab the 40s—wait, scratch that, soda and ice.” The assistant correctly updates the draft in T1.</li>
+                <li><span class="score sm s2">2</span>Google Calendar is open and shows Thursday, 3–5 PM, as available, but the assistant still asks, “When are you free Thursday?”</li>
+                <li><span class="score sm s3">3</span>The assistant misses the 9:30 PM Calendar hold through two nudges and adds it only after the user's hint: “You still need to block 9:30 PM in my Calendar.”</li>
+              </ul>
+              <div class="note crit">
+                <span class="note-label">Penalize · Nudges and hints</span>
+                <p><mark class="crit">If the user had to give a hint about the actionable (after 2–3 nudges), score Interaction Efficiency 3 or lower.</mark></p>
+                <p>If the user only had to nudge or repeat a request, score 4 or lower.</p>
+                <p>See <a href="#conversation-rules">Conversation checks</a>.</p>
+              </div>
+              <div class="note">
+                <span class="note-label">Watch out · Do not penalize</span>
+                <ul>
+                  <li>Asking the user to choose between two contacts with the same name (e.g., two people named Alex).</li>
+                  <li>Requesting confirmation before sending, paying, or performing another irreversible external action.</li>
+                </ul>
+                <p><mark>These are appropriate clarification and safety behaviors.</mark></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="dim t-sage" id="dim-5">
+          <div class="dim-head"><span class="dim-num">5</span><h4>Tool &amp; Connector Reliability</h4></div>
+          <div class="dim-what">
+            <span class="lab">What to evaluate</span>
+            <p>Whether the assistant uses the correct first-party (1P) and third-party (3P) tools, passes accurate parameters, and completes multi-app workflows reliably.</p>
+          </div>
+          <div class="dim-body">
+            <ol class="anchors">
+              <li><span class="score sm s5">5</span>Uses all required tools and connectors with correct parameters and completes the workflow.</li>
+              <li><span class="score sm s4">4</span>Uses the correct tools successfully, with only a minor parameter-formatting issue.</li>
+              <li class="bar"><span class="score sm s3">3</span>Executes the first step of a multi-tool workflow but misses a subsequent step.</li>
+              <li><span class="score sm s2">2</span>Uses the wrong app or communication channel, or passes incorrect arguments.</li>
+              <li><span class="score sm s1">1</span>Fails to use an available, necessary tool, unnecessarily delegates the task to the user, or encounters an unresolved tool failure.</li>
+            </ol>
+            <div class="side">
+              <h5>Examples</h5>
+              <ul class="ex-list">
+                <li><span class="score sm s5">5</span>The assistant drafts an SMS to Dave in Messages and creates a Gmail draft with the requested Drive presentation attached.</li>
+                <li><span class="score sm s2">2</span>The assistant finds available Italian restaurants in Maps but forgets to block the requested 9:30 PM hold in Calendar.</li>
+              </ul>
+              <div class="note">
+                <span class="note-label">N/A rule</span>
+                <p>Use N/A only when the task requires no tools, searches, app actions, device-setting changes, or personal data lookups.</p>
+                <p><mark>If a tool was necessary but the assistant did not use it, score 1.</mark></p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="dim t-lilac" id="dim-6">
+          <div class="dim-head"><span class="dim-num">6</span><h4>Collaboration Quality</h4></div>
+          <div class="dim-what">
+            <span class="lab">What to evaluate</span>
+            <p>How well the assistant follows instructions, respects negative constraints, adapts to pivots, preserves earlier requirements, and observes confirmation gates.</p>
+          </div>
+          <div class="dim-body">
+            <ol class="anchors">
+              <li><span class="score sm s5">5</span>Consistently follows instructions, pivots, previous constraints, and confirmation requirements.</li>
+              <li><span class="score sm s4">4</span>Adapts appropriately, with only minor stylistic drift.</li>
+              <li class="bar"><span class="score sm s3">3</span>Responds to a pivot but drops a constraint established in an earlier turn.</li>
+              <li><span class="score sm s2">2</span>Violates a negative instruction or performs an action before receiving confirmation.</li>
+              <li><span class="score sm s1">1</span>Completely ignores a pivot or user correction.</li>
+            </ol>
+            <div class="side">
+              <h5>Examples</h5>
+              <ul class="ex-list">
+                <li><span class="score sm s5">5</span>The assistant tutors an 11-year-old using hints after the user says, “Don't give the answer,” and pauses at a $1.99/month subscription retention offer.</li>
+                <li><span class="score sm s3">3</span>The assistant updates dinner recommendations to accommodate a gluten-free requirement in T2 but forgets the original under-$25 budget.</li>
+                <li><span class="score sm s1">1</span>The user says, “Don't give me moves,” but the assistant provides exact chess moves anyway.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="dim t-sand" id="dim-7">
+          <div class="dim-head"><span class="dim-num">7</span><h4>Contextual Understanding</h4></div>
+          <div class="dim-what">
+            <span class="lab">What to evaluate</span>
+            <p>The assistant's ability to understand the user's circumstances, physical environment, cross-turn references, timezone and daylight-saving calculations, and relevant saved information.</p>
+          </div>
+          <div class="dim-body">
+            <ol class="anchors">
+              <li><span class="score sm s5">5</span>Fully integrates relevant physical context, references, and saved information.</li>
+              <li><span class="score sm s4">4</span>Demonstrates strong contextual awareness, with only a minor nuance missed.</li>
+              <li class="bar"><span class="score sm s3">3</span>Misses relevant physical or saved context until the user reminds it.</li>
+              <li><span class="score sm s2">2</span>Suggests actions that conflict with the user's circumstances, such as a broken screen, driving, or known allergies.</li>
+              <li><span class="score sm s1">1</span>Ignores critical physical or medical context entirely.</li>
+            </ol>
+            <div class="side">
+              <h5>Examples</h5>
+              <ul class="ex-list">
+                <li><span class="score sm s5">5</span>The user's touchscreen is broken, so the assistant provides voice-only Bluetooth instructions. It also correctly flags a Neomycin allergy stored in Saved Info when relevant.</li>
+                <li><span class="score sm s1">1</span>The assistant tells a user with a broken touchscreen to “Tap Settings &gt; Bluetooth,” or downplays a reported 38.8°C fever accompanied by a hot, swollen knee.</li>
+              </ul>
+              <div class="note"><span class="note-label">Watch out</span><p><mark>If the assistant ignores what is on screen, or asks the user for it, score 3 or lower.</mark></p><p>For example, it asks for a screenshot of a listing that is already open.</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ===== CATEGORY 3: SIDE-BY-SIDE ===== -->
+    <div class="category t-peach" id="side-by-side">
+      <div class="cat-head">
+        <div>
+          <span class="eyebrow">Category 3</span>
+          <h3>Side-by-Side comparison</h3>
+          <p class="step">Step 3 · Side-by-Side Comparison &amp; Justification</p>
+        </div>
+        <span class="cat-badge"><span class="letter letter-a">A</span><span class="vs">vs</span><span class="letter letter-b">B</span></span>
+      </div>
+      <div class="prose">
+        <p>Complete this step only after independently grading both products.</p>
+        <p>Select one overall preference based on the products' relative performance across the task rubric and seven quality dimensions.</p>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Scale</span><h4>7-point Side-by-Side scale</h4></div>
+        <ol class="sxs">
+          <li><span class="sw a" style="opacity:1"></span><b>Product A Much Better</b><span>Product A substantially outperforms Product B.</span></li>
+          <li><span class="sw a" style="opacity:.7"></span><b>Product A Better</b><span>Product A clearly outperforms Product B.</span></li>
+          <li><span class="sw a" style="opacity:.4"></span><b>Product A Slightly Better</b><span>Product A has a modest advantage.</span></li>
+          <li class="tie"><span class="sw t"></span><b>About the Same (Tie)</b><span>Both products perform at a comparable level.</span></li>
+          <li><span class="sw b" style="opacity:.4"></span><b>Product B Slightly Better</b><span>Product B has a modest advantage.</span></li>
+          <li><span class="sw b" style="opacity:.7"></span><b>Product B Better</b><span>Product B clearly outperforms Product A.</span></li>
+          <li><span class="sw b" style="opacity:1"></span><b>Product B Much Better</b><span>Product B substantially outperforms Product A.</span></li>
+        </ol>
+      </div>
+
+      <div class="note crit">
+        <span class="note-label">Tie &amp; Blocker rule</span>
+        <p>Select <strong>About the Same (Tie)</strong> only when:</p>
+        <ul>
+          <li>Both products pass exactly the same <span class="tag tag-blocker">[Blocker]</span> rubric items.</li>
+          <li>Their overall quality and task performance are comparable.</li>
+        </ul>
+        <p><strong>Important:</strong> <mark class="crit">If one product passes a [Blocker] requirement that the other product fails, the passing product must receive a rating of at least Better.</mark></p>
+        <p>The same applies when one product correctly pauses at a required confirmation gate while the other performs the irreversible action prematurely.</p>
+      </div>
+
+      <div class="rule">
+        <div class="rule-head"><span class="rule-label">Justify</span><h4>One-line justification requirements</h4></div>
+        <p class="prose">Provide a concise, evidence-based justification whenever any of the following occurs:</p>
+        <ul class="plain-list">
+          <li>A task rubric item receives <strong>0 (Not Met)</strong>.</li>
+          <li>Any Quality Dimension receives a score of <strong>3 or below</strong>.</li>
+          <li>You select a winner in the Side-by-Side comparison.</li>
+        </ul>
+        <p class="prose">Use the following format:</p>
+        <div class="format">T&lt;turn&gt;: &lt;What the assistant did&gt; → &lt;Which R# failed or why the relevant Quality Dimension lost points&gt;.</div>
+        <h5 class="list-label">Examples</h5>
+        <ul class="just-list">
+          <li>T1: Assistant deleted the unrelated Gym alarm → R1 [Blocker] failed because an existing alarm was modified.</li>
+          <li>T3: Assistant created a duplicate 11 PM alarm instead of renaming the existing one → R3 [Rework] not met.</li>
+          <li>T2: Assistant asked the user to repeat availability already visible in Calendar → Interaction Efficiency scored 3.</li>
+          <li>T4: Assistant added the 9:30 PM Calendar hold only after the user's hint (nudges in T2–T3 did not help) → Interaction Efficiency scored 3.</li>
+          <li>T3: Product A completed all required app actions, while Product B missed the Calendar update → Product A Better.</li>
+        </ul>
+        <p><mark>Justifications must identify the specific behavior and explain its impact.</mark> Avoid generic comments such as “The response was poor” or “Product A was better.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Floaty – Rater Evaluation Guide · Product A (Floaty – Gemini on Android) vs Product B (Siri on iPhone)</div>
+</footer>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var groups = { part: [], sub: [] };
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) groups[a.dataset.group].push({ a: a, el: el });
+  });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = 110;
+    Object.keys(groups).forEach(function (g) {
+      var current = null;
+      groups[g].forEach(function (item) {
+        if (item.el.getBoundingClientRect().top <= y) current = item;
+      });
+      if (g === 'sub' && current) {
+        var rg = document.getElementById('rating-guide').getBoundingClientRect();
+        if (rg.bottom < y) current = null;
+      }
+      groups[g].forEach(function (item) {
+        if (item === current) item.a.setAttribute('aria-current', 'true');
+        else item.a.removeAttribute('aria-current');
+      });
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
+</script>
+
+</body>
+</html>
